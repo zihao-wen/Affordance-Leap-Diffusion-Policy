@@ -1,0 +1,47 @@
+{
+    "mode": "22-DoF_1.0x_Sim2Real",
+    "ik_tip_match_mm": {
+        "gt": 0.42,
+        "baseline": 0.37,
+        "ours": 0.35
+    },
+    "wrist_shift_cm": {
+        "gt": 5.69,
+        "baseline": 6.23,
+        "ours": 6.07
+    },
+    "segments": {
+        "All Frames (0-29)": {
+            "joint_mae_deg_base": 7.97,
+            "joint_mae_deg_ours": 7.06,
+            "joint_delta_deg": -0.91,
+            "world_tip_err_mm_base": 15.91,
+            "world_tip_err_mm_ours": 14.45,
+            "world_tip_gain_pct": -9.1
+        },
+        "High-Occ (13-29)": {
+            "joint_mae_deg_base": 8.67,
+            "joint_mae_deg_ours": 7.26,
+            "joint_delta_deg": -1.41,
+            "world_tip_err_mm_base": 16.45,
+            "world_tip_err_mm_ours": 13.74,
+            "world_tip_gain_pct": -16.5
+        },
+        "In-Air Grasp (21-28)": {
+            "joint_mae_deg_base": 8.01,
+            "joint_mae_deg_ours": 5.98,
+            "joint_delta_deg": -2.04,
+            "world_tip_err_mm_base": 13.81,
+            "world_tip_err_mm_ours": 11.03,
+            "world_tip_gain_pct": -20.2
+        },
+        "Peak Occ (F23-F25)": {
+            "joint_mae_deg_base": 6.99,
+            "joint_mae_deg_ours": 5.74,
+            "joint_delta_deg": -1.25,
+            "world_tip_err_mm_base": 15.66,
+            "world_tip_err_mm_ours": 10.74,
+            "world_tip_gain_pct": -31.4
+        }
+    }
+}

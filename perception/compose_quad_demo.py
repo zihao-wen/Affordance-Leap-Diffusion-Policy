@@ -57,7 +57,7 @@ def make_titled_panel(
 
 def main():
     parser = argparse.ArgumentParser(description="Compose 2x2 Quad Comparison Demo with Unified Titles")
-    parser.add_argument("--data_dir", type=str, default="./data/dexycb_025_mug", help="Raw 30-frame image directory")
+    parser.add_argument("--data_dir", type=str, default="./data/dexycb_035_power_drill", help="Raw 30-frame image directory")
     parser.add_argument("--raw_video", type=str, default="", help="Optional raw mp4 path (overrides data_dir frames)")
     parser.add_argument("--ours_video", type=str, default="visualizations/ours_hand_mesh_3d.mp4")
     parser.add_argument("--baseline_video", type=str, default="visualizations/baseline_hand_mesh_3d.mp4")

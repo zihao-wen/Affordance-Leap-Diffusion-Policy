@@ -189,7 +189,7 @@ def draw_studio_background(w: int, h: int) -> np.ndarray:
 
 def main():
     parser = argparse.ArgumentParser(description="Render Baseline 3D Vertex Error Heatmap")
-    parser.add_argument("--data_dir", type=str, default="./data/dexycb_025_mug")
+    parser.add_argument("--data_dir", type=str, default="./data/dexycb_035_power_drill")
     parser.add_argument("--results_dir", type=str, default="results")
     parser.add_argument("--vis_dir", type=str, default="visualizations")
     parser.add_argument("--max_err", type=float, default=10.0, help="Colorbar upper bound in mm")

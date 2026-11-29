@@ -1,0 +1,265 @@
+{
+  "handedness": "left",
+  "keyframes": [
+    0,
+    10,
+    15,
+    20,
+    29
+  ],
+  "temporal_sharing_policy": "causal_zero_order_hold",
+  "keyframe_descriptions": {
+    "0": {
+      "frame_idx": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position.",
+      "parsed_7_fields": {
+        "hand_caption": "A left hand points at an object",
+        "object_category": "drill",
+        "object_shape": "boxy",
+        "object_size": "small",
+        "interaction_type": "pointing",
+        "intention": "to indicate the drill's position",
+        "grasp_taxonomy": "Precision Disk"
+      }
+    },
+    "10": {
+      "frame_idx": 10,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand holding a small, boxy drill uses a precision disk grip to prepare for a task.",
+      "parsed_7_fields": {
+        "hand_caption": "A left hand holds a drill",
+        "object_category": "Drill",
+        "object_shape": "Boxy",
+        "object_size": "Small",
+        "interaction_type": "Holding",
+        "intention": "To use the drill for a task",
+        "grasp_taxonomy": "Precision Disk"
+      }
+    },
+    "15": {
+      "frame_idx": 15,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand using a power disk to drill into a small wooden block.",
+      "parsed_7_fields": {
+        "hand_caption": "A left hand holds a drill",
+        "object_category": "Drill",
+        "object_shape": "Unknown",
+        "object_size": "Small",
+        "interaction_type": "Using as a tool",
+        "intention": "To drill into the wooden block",
+        "grasp_taxonomy": "Power Disk"
+      }
+    },
+    "20": {
+      "frame_idx": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task.",
+      "parsed_7_fields": {
+        "hand_caption": "A left hand holds an orange power drill",
+        "object_category": "Drill",
+        "object_shape": "Unknown",
+        "object_size": "Small",
+        "interaction_type": "Holding",
+        "intention": "To use the drill for a task",
+        "grasp_taxonomy": "Power Disk"
+      }
+    },
+    "29": {
+      "frame_idx": 29,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand holds a small, unknown-shaped object in a relaxed precision disk grip, with the intention undetermined.",
+      "parsed_7_fields": {
+        "hand_caption": "A left hand holds an object in a relaxed grip",
+        "object_category": "unknown",
+        "object_shape": "unknown",
+        "object_size": "small",
+        "interaction_type": "holding",
+        "intention": "undetermined",
+        "grasp_taxonomy": "Precision Disk"
+      }
+    }
+  },
+  "per_frame_descriptions": [
+    {
+      "frame_idx": 0,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 1,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 2,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 3,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 4,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 5,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 6,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 7,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 8,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 9,
+      "source_keyframe": 0,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand points at a small, boxy drill using a Precision Disk grasp to indicate its position."
+    },
+    {
+      "frame_idx": 10,
+      "source_keyframe": 10,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand holding a small, boxy drill uses a precision disk grip to prepare for a task."
+    },
+    {
+      "frame_idx": 11,
+      "source_keyframe": 10,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand holding a small, boxy drill uses a precision disk grip to prepare for a task."
+    },
+    {
+      "frame_idx": 12,
+      "source_keyframe": 10,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand holding a small, boxy drill uses a precision disk grip to prepare for a task."
+    },
+    {
+      "frame_idx": 13,
+      "source_keyframe": 10,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand holding a small, boxy drill uses a precision disk grip to prepare for a task."
+    },
+    {
+      "frame_idx": 14,
+      "source_keyframe": 10,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand holding a small, boxy drill uses a precision disk grip to prepare for a task."
+    },
+    {
+      "frame_idx": 15,
+      "source_keyframe": 15,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand using a power disk to drill into a small wooden block."
+    },
+    {
+      "frame_idx": 16,
+      "source_keyframe": 15,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand using a power disk to drill into a small wooden block."
+    },
+    {
+      "frame_idx": 17,
+      "source_keyframe": 15,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand using a power disk to drill into a small wooden block."
+    },
+    {
+      "frame_idx": 18,
+      "source_keyframe": 15,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand using a power disk to drill into a small wooden block."
+    },
+    {
+      "frame_idx": 19,
+      "source_keyframe": 15,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand using a power disk to drill into a small wooden block."
+    },
+    {
+      "frame_idx": 20,
+      "source_keyframe": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task."
+    },
+    {
+      "frame_idx": 21,
+      "source_keyframe": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task."
+    },
+    {
+      "frame_idx": 22,
+      "source_keyframe": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task."
+    },
+    {
+      "frame_idx": 23,
+      "source_keyframe": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task."
+    },
+    {
+      "frame_idx": 24,
+      "source_keyframe": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task."
+    },
+    {
+      "frame_idx": 25,
+      "source_keyframe": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task."
+    },
+    {
+      "frame_idx": 26,
+      "source_keyframe": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task."
+    },
+    {
+      "frame_idx": 27,
+      "source_keyframe": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task."
+    },
+    {
+      "frame_idx": 28,
+      "source_keyframe": 20,
+      "grasp_taxonomy": "Power Disk",
+      "affordance_description": "A left hand holds a small orange power drill, intending to use it for a task."
+    },
+    {
+      "frame_idx": 29,
+      "source_keyframe": 29,
+      "grasp_taxonomy": "Precision Disk",
+      "affordance_description": "A left hand holds a small, unknown-shaped object in a relaxed precision disk grip, with the intention undetermined."
+    }
+  ]
+}

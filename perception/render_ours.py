@@ -171,7 +171,7 @@ def draw_studio_background(w: int, h: int) -> np.ndarray:
 
 def main():
     parser = argparse.ArgumentParser(description="Render Ours 3D Vertex Error Heatmap (matching render_baseline.py)")
-    parser.add_argument("--data_dir", type=str, default="./data/dexycb_025_mug", help="Sequence frame directory")
+    parser.add_argument("--data_dir", type=str, default="./data/dexycb_035_power_drill", help="Sequence frame directory")
     parser.add_argument("--results_dir", type=str, default="results", help="Directory containing ours_human_pose_mano.npy")
     parser.add_argument("--out_path", type=str, default="visualizations/ours_hand_mesh_3d.mp4", help="Output mp4 path")
     parser.add_argument("--max_err", type=float, default=10.0, help="Colorbar upper bound in mm")

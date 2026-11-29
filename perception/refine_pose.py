@@ -354,7 +354,7 @@ def optimize_single_frame(
 
 def main():
     parser = argparse.ArgumentParser(description="Occlusion-Aware Affordance-Guided 3D Hand Pose Optimization (Ours)")
-    parser.add_argument("--data_dir", type=str, default="./data/dexycb_025_mug", help="Sequence frame directory")
+    parser.add_argument("--data_dir", type=str, default="./data/dexycb_035_power_drill", help="Sequence frame directory")
     parser.add_argument("--results_dir", type=str, default="results", help="Upstream/downstream results directory")
     parser.add_argument(
         "--mode",

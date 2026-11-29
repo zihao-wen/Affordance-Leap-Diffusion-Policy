@@ -999,7 +999,7 @@ def refine_one_method(
 
 def main():
     parser = argparse.ArgumentParser(description="7-Probe Relative-Basin Robust Arrival+Grasp CEM Optimizer")
-    parser.add_argument("--sim_dir", type=str, default="experiments/02_035_power_drill_heavy_occ/simulation")
+    parser.add_argument("--sim_dir", type=str, default="experiments/035_power_drill_heavy_occ/simulation")
     parser.add_argument("--n_xy", type=int, default=6)
     parser.add_argument("--n_hover", type=int, default=2)
     parser.add_argument("--n_z", type=int, default=4)

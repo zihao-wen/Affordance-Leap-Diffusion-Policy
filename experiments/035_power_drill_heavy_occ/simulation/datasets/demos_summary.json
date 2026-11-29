@@ -1,0 +1,122 @@
+{
+    "seed": 42,
+    "xy_range_m": 0.08,
+    "yaw_range_deg": 20.0,
+    "hand_jitter_m": 0.003,
+    "n_reach": 12,
+    "n_xy": 6,
+    "n_hover": 2,
+    "n_z": 4,
+    "hold_frames": 12,
+    "base_drill_pos": [
+        0.586951388435734,
+        0.1615035761518104,
+        0.021852421876490703
+    ],
+    "base_drill_quat": [
+        0.0008502489206452246,
+        -0.0016855125240797391,
+        0.0005605252658373067,
+        0.9999980609649853
+    ],
+    "home_pos": [
+        0.7596962451934814,
+        0.2337933580080668,
+        0.26420735418796537
+    ],
+    "home_quat": [
+        -0.001744859151282168,
+        0.8817686208191475,
+        -0.43319085095918575,
+        -0.18661924190312476
+    ],
+    "home_qpos": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+    ],
+    "methods": {
+        "gt": {
+            "method": "gt",
+            "n_trials": 200,
+            "n_success": 200,
+            "n_reach_hit": 0,
+            "n_grasp_fail": 0,
+            "n_nan": 0,
+            "max_reach_shift_cm": 0.0,
+            "yield_rate_pct": 100.0,
+            "mean_hold_lift_cm": 18.51,
+            "mean_all_lift_cm": 18.51,
+            "obs_shape": [
+                200,
+                53,
+                34
+            ],
+            "action_shape": [
+                200,
+                53,
+                25
+            ],
+            "saved_npz": "experiments/035_power_drill_heavy_occ/simulation/datasets/demos_gt_22dof.npz"
+        },
+        "baseline": {
+            "method": "baseline",
+            "n_trials": 200,
+            "n_success": 200,
+            "n_reach_hit": 0,
+            "n_grasp_fail": 0,
+            "n_nan": 0,
+            "max_reach_shift_cm": 0.0,
+            "yield_rate_pct": 100.0,
+            "mean_hold_lift_cm": 17.12,
+            "mean_all_lift_cm": 17.12,
+            "obs_shape": [
+                200,
+                53,
+                34
+            ],
+            "action_shape": [
+                200,
+                53,
+                25
+            ],
+            "saved_npz": "experiments/035_power_drill_heavy_occ/simulation/datasets/demos_baseline_22dof.npz"
+        },
+        "ours": {
+            "method": "ours",
+            "n_trials": 200,
+            "n_success": 200,
+            "n_reach_hit": 0,
+            "n_grasp_fail": 0,
+            "n_nan": 0,
+            "max_reach_shift_cm": 0.0,
+            "yield_rate_pct": 100.0,
+            "mean_hold_lift_cm": 19.08,
+            "mean_all_lift_cm": 19.08,
+            "obs_shape": [
+                200,
+                53,
+                34
+            ],
+            "action_shape": [
+                200,
+                53,
+                25
+            ],
+            "saved_npz": "experiments/035_power_drill_heavy_occ/simulation/datasets/demos_ours_22dof.npz"
+        }
+    }
+}

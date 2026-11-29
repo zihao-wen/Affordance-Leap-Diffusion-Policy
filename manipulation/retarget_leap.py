@@ -317,12 +317,12 @@ def compute_object_centric_poses(mount_pos_w, mount_quat_w, drill_pos_0, drill_q
 def main():
     parser = argparse.ArgumentParser(description="22-DoF 1.0x Sim2Real Bounded IK Retargeting: MANO -> Left LEAP Hand")
     parser.add_argument("--data_dir", type=str, default="./data/dexycb_035_power_drill")
-    parser.add_argument("--results_dir", type=str, default="experiments/02_035_power_drill_heavy_occ/results")
+    parser.add_argument("--results_dir", type=str, default="experiments/035_power_drill_heavy_occ/results")
     parser.add_argument("--labels_dir", type=str, default="data/clean_heavy_occ_candidates/20200813_154335_035_power_drill")
     parser.add_argument("--extrinsics_yml", type=str, default="data/dexycb_data/calibration/extrinsics_20200813_100608/extrinsics.yml")
     parser.add_argument("--cam_serial", type=str, default="841412060263")
     parser.add_argument("--leap_xml", type=str, default="assets/leap_hand/left_hand.xml")
-    parser.add_argument("--out_dir", type=str, default="experiments/02_035_power_drill_heavy_occ/simulation/retargeted")
+    parser.add_argument("--out_dir", type=str, default="experiments/035_power_drill_heavy_occ/simulation/retargeted")
     args = parser.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)

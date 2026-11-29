@@ -429,7 +429,7 @@ def generate_for_method(
 
 def main():
     parser = argparse.ArgumentParser(description="Object-Centric SE(2) Demonstration Augmentation Engine")
-    parser.add_argument("--sim_dir", type=str, default="experiments/02_035_power_drill_heavy_occ/simulation")
+    parser.add_argument("--sim_dir", type=str, default="experiments/035_power_drill_heavy_occ/simulation")
     parser.add_argument("--n_trials", type=int, default=200, help="Shared randomized table poses per method")
     parser.add_argument("--xy_range", type=float, default=0.08, help="Random X/Y shift in meters (+-8cm)")
     parser.add_argument("--yaw_deg", type=float, default=20.0, help="Random Z-axis yaw in degrees (+-20deg)")

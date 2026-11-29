@@ -137,7 +137,7 @@ def render_single_curve_frame(
 
 def main():
     parser = argparse.ArgumentParser(description="Render Standalone Real-Time PA-MPJPE Comparison Curve (No Title)")
-    parser.add_argument("--data_dir", type=str, default="./data/dexycb_025_mug", help="Sequence directory with eval_gt.pt")
+    parser.add_argument("--data_dir", type=str, default="./data/dexycb_035_power_drill", help="Sequence directory with eval_gt.pt")
     parser.add_argument("--results_dir", type=str, default="results", help="Directory with baseline/ours_joints_3d.npy")
     parser.add_argument("--out_path", type=str, default="visualizations/pa_mpjpe_curve.mp4", help="Output mp4 path")
     parser.add_argument("--fps", type=float, default=30.0, help="Video FPS (30 frames @ 30 FPS = 1.00 s)")

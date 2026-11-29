@@ -1228,7 +1228,7 @@ def compose_full_three_panel_video(
 
 def main():
     parser = argparse.ArgumentParser(description="Paper-Faithful Closed-Loop Diffusion Policy (GT / Baseline / Ours)")
-    parser.add_argument("--sim_dir", type=str, default="experiments/02_035_power_drill_heavy_occ/simulation")
+    parser.add_argument("--sim_dir", type=str, default="experiments/035_power_drill_heavy_occ/simulation")
     parser.add_argument("--obs_horizon", type=int, default=2)
     parser.add_argument("--pred_horizon", type=int, default=16)
     parser.add_argument("--action_horizon", type=int, default=8)

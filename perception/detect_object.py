@@ -10,9 +10,9 @@ def main():
     parser = argparse.ArgumentParser(
         description="Open-Vocabulary Object Detection via YOLO-World"
     )
-    parser.add_argument("--data_dir", type=str, default="./data/dexycb_025_mug")
+    parser.add_argument("--data_dir", type=str, default="./data/dexycb_035_power_drill")
     parser.add_argument("--results_dir", type=str, default="results")
-    parser.add_argument("--prompt", type=str, default="red mug")
+    parser.add_argument("--prompt", type=str, default="power drill")
     args = parser.parse_args()
 
     model = YOLO("yolov8m-worldv2.pt")

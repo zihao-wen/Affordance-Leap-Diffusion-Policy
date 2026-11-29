@@ -217,7 +217,7 @@ def load_local_qwen(model_id: str):
 def main():
     import argparse, os
     _p = argparse.ArgumentParser()
-    _p.add_argument("--data_dir", default="./data/dexycb_025_mug")
+    _p.add_argument("--data_dir", default="./data/dexycb_035_power_drill")
     _p.add_argument("--results_dir", default="results")
     _p.add_argument("--vis_dir", default="visualizations")
     args = _p.parse_args()

@@ -1,0 +1,90 @@
+{
+  "handedness": "left",
+  "primary_interaction_frame": 15,
+  "primary_affordance_fields": {
+    "hand_caption": "A left hand holds a drill",
+    "object_category": "Drill",
+    "object_shape": "Unknown",
+    "object_size": "Small",
+    "interaction_type": "Using as a tool",
+    "intention": "To drill into the wooden block",
+    "grasp_taxonomy": "Power Disk"
+  },
+  "all_evaluated_frames": {
+    "0": {
+      "frame_idx": 0,
+      "raw_vlm_response": "1. hand_caption: A left hand points at an object.\n2. object_category: drill\n3. object_shape: boxy\n4. object_size: small\n5. interaction_type: pointing\n6. intention: to indicate the drill's position.",
+      "raw_grasp_response": "grasp_taxonomy: Precision Disk\nreasoning: The hand is positioned with the thumb and fingers in a disk-like configuration around the small boxy drill, indicating a precision disk grasp.",
+      "grasp_reasoning": "The hand is positioned with the thumb and fingers in a disk-like configuration around the small boxy drill, indicating a precision disk grasp.",
+      "parsed_fields": {
+        "hand_caption": "A left hand points at an object",
+        "object_category": "drill",
+        "object_shape": "boxy",
+        "object_size": "small",
+        "interaction_type": "pointing",
+        "intention": "to indicate the drill's position",
+        "grasp_taxonomy": "Precision Disk"
+      }
+    },
+    "10": {
+      "frame_idx": 10,
+      "raw_vlm_response": "1. hand_caption: A left hand holds a drill.\n2. object_category: Drill\n3. object_shape: Boxy\n4. object_size: Small\n5. interaction_type: Holding\n6. intention: To use the drill for a task.",
+      "raw_grasp_response": "grasp_taxonomy: Precision Disk\nreasoning: The thumb is in contact with the side of the drill, while the fingers wrap around it, indicating a disk-like contact pattern typical of precision disk grasps.",
+      "grasp_reasoning": "The thumb is in contact with the side of the drill, while the fingers wrap around it, indicating a disk-like contact pattern typical of precision disk grasps.",
+      "parsed_fields": {
+        "hand_caption": "A left hand holds a drill",
+        "object_category": "Drill",
+        "object_shape": "Boxy",
+        "object_size": "Small",
+        "interaction_type": "Holding",
+        "intention": "To use the drill for a task",
+        "grasp_taxonomy": "Precision Disk"
+      }
+    },
+    "15": {
+      "frame_idx": 15,
+      "raw_vlm_response": "1. hand_caption: A left hand holds a drill.\n2. object_category: Drill\n3. object_shape: Unknown\n4. object_size: Small\n5. interaction_type: Using as a tool\n6. intention: To drill into the wooden block.",
+      "raw_grasp_response": "grasp_taxonomy: Power Disk\nreasoning: The hand is gripping the small unknown drill with the thumb and fingers wrapped around it, indicating a power disk grasp.",
+      "grasp_reasoning": "The hand is gripping the small unknown drill with the thumb and fingers wrapped around it, indicating a power disk grasp.",
+      "parsed_fields": {
+        "hand_caption": "A left hand holds a drill",
+        "object_category": "Drill",
+        "object_shape": "Unknown",
+        "object_size": "Small",
+        "interaction_type": "Using as a tool",
+        "intention": "To drill into the wooden block",
+        "grasp_taxonomy": "Power Disk"
+      }
+    },
+    "20": {
+      "frame_idx": 20,
+      "raw_vlm_response": "1. hand_caption: A left hand holds an orange power drill.\n2. object_category: Drill\n3. object_shape: Unknown\n4. object_size: Small\n5. interaction_type: Holding\n6. intention: To use the drill for a task.",
+      "raw_grasp_response": "grasp_taxonomy: Power Disk\nreasoning: The hand is gripping the small unknown drill with the thumb and fingers wrapped around it, indicating a power disk grasp.",
+      "grasp_reasoning": "The hand is gripping the small unknown drill with the thumb and fingers wrapped around it, indicating a power disk grasp.",
+      "parsed_fields": {
+        "hand_caption": "A left hand holds an orange power drill",
+        "object_category": "Drill",
+        "object_shape": "Unknown",
+        "object_size": "Small",
+        "interaction_type": "Holding",
+        "intention": "To use the drill for a task",
+        "grasp_taxonomy": "Power Disk"
+      }
+    },
+    "29": {
+      "frame_idx": 29,
+      "raw_vlm_response": "1. hand_caption: A left hand holds an object in a relaxed grip.\n2. object_category: unknown\n3. object_shape: unknown\n4. object_size: small\n5. interaction_type: holding\n6. intention: undetermined",
+      "raw_grasp_response": "grasp_taxonomy: Precision Disk\nreasoning: The thumb and fingers are positioned to form a disk-like shape around the small object, indicating a precision disk grasp.",
+      "grasp_reasoning": "The thumb and fingers are positioned to form a disk-like shape around the small object, indicating a precision disk grasp.",
+      "parsed_fields": {
+        "hand_caption": "A left hand holds an object in a relaxed grip",
+        "object_category": "unknown",
+        "object_shape": "unknown",
+        "object_size": "small",
+        "interaction_type": "holding",
+        "intention": "undetermined",
+        "grasp_taxonomy": "Precision Disk"
+      }
+    }
+  }
+}

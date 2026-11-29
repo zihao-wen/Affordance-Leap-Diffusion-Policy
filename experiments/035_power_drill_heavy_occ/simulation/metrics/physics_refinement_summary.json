@@ -1,0 +1,320 @@
+{
+    "base_drill_pos": [
+        0.586951388435734,
+        0.1615035761518104,
+        0.021852421876490703
+    ],
+    "base_drill_quat": [
+        0.0008502489206452246,
+        -0.0016855125240797391,
+        0.0005605252658373067,
+        0.9999980609649853
+    ],
+    "home_pos": [
+        0.7596962451934814,
+        0.2337933580080668,
+        0.26420735418796537
+    ],
+    "home_quat": [
+        -0.001744859151282168,
+        0.8817686208191475,
+        -0.43319085095918575,
+        -0.18661924190312476
+    ],
+    "home_qpos": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+    ],
+    "n_reach": 12,
+    "n_xy": 6,
+    "n_hover": 2,
+    "n_z": 4,
+    "hold_frames": 12,
+    "basin_probes": [
+        [
+            0.0,
+            0.0,
+            0.0,
+            [
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0
+            ],
+            0.0,
+            0.0
+        ],
+        [
+            0.06,
+            -0.05,
+            15.0,
+            [
+                0.0025,
+                -0.002,
+                0.0025
+            ],
+            [
+                0.002,
+                0.0,
+                0.0
+            ],
+            1.2,
+            0.02
+        ],
+        [
+            -0.06,
+            0.05,
+            -15.0,
+            [
+                -0.0025,
+                0.002,
+                -0.0025
+            ],
+            [
+                -0.002,
+                0.0,
+                0.0
+            ],
+            -1.2,
+            -0.02
+        ],
+        [
+            0.05,
+            0.06,
+            -12.0,
+            [
+                0.002,
+                0.0025,
+                -0.002
+            ],
+            [
+                0.0,
+                0.002,
+                0.0
+            ],
+            -1.2,
+            0.02
+        ],
+        [
+            -0.05,
+            -0.06,
+            12.0,
+            [
+                -0.002,
+                -0.0025,
+                0.002
+            ],
+            [
+                0.0,
+                -0.002,
+                0.0
+            ],
+            1.2,
+            -0.02
+        ],
+        [
+            0.04,
+            0.04,
+            10.0,
+            [
+                0.002,
+                0.002,
+                0.002
+            ],
+            [
+                0.0015,
+                -0.0015,
+                0.002
+            ],
+            1.0,
+            -0.02
+        ],
+        [
+            -0.04,
+            -0.04,
+            -10.0,
+            [
+                -0.002,
+                -0.002,
+                -0.002
+            ],
+            [
+                -0.0015,
+                0.0015,
+                -0.002
+            ],
+            -1.0,
+            0.02
+        ]
+    ],
+    "methods": {
+        "gt": {
+            "method": "gt",
+            "elapsed_sec": 450.5,
+            "first_all_pass_iter": 3,
+            "strict_pass": true,
+            "best_reward": 749.0,
+            "mean_wrist_pos_residual_cm": 0.65,
+            "mean_wrist_rot_residual_deg": 19.18,
+            "finger_preload_rad": [
+                0.039,
+                0.277,
+                0.136,
+                0.253
+            ],
+            "verified_metrics": {
+                "probe_pass": 7,
+                "safe_pass": 6,
+                "n_probes": 7,
+                "all_pass": true,
+                "all_safe_pass": false,
+                "success": true,
+                "reach_shift_cm": 0.0,
+                "hold_lift_cm": 18.97,
+                "min_hold_lift_cm": 18.15,
+                "mean_force_n": 52.49,
+                "peak_force_n": 231.7,
+                "early_peak_force_n": 161.4,
+                "mean_fingers": 2.81,
+                "max_pen_mm": 2.33,
+                "nominal_hold_lift_cm": 18.51,
+                "per_probe_lifts_cm": [
+                    18.51,
+                    19.59,
+                    19.13,
+                    18.15,
+                    18.87,
+                    19.18,
+                    19.34
+                ],
+                "diverged": false
+            },
+            "stochastic_basin_20": {
+                "n_trials": 20,
+                "basin_sr_pct": 100.0,
+                "basin_safe_sr_pct": 65.0,
+                "basin_mean_lift_cm": 18.91,
+                "basin_mean_pkf_n": 212.0
+            },
+            "saved_npz": "experiments/035_power_drill_heavy_occ/simulation/retargeted/gt_refined_22dof.npz"
+        },
+        "baseline": {
+            "method": "baseline",
+            "elapsed_sec": 472.4,
+            "first_all_pass_iter": 4,
+            "strict_pass": true,
+            "best_reward": 584.49,
+            "mean_wrist_pos_residual_cm": 1.33,
+            "mean_wrist_rot_residual_deg": 16.63,
+            "finger_preload_rad": [
+                0.064,
+                0.197,
+                0.314,
+                0.173
+            ],
+            "verified_metrics": {
+                "probe_pass": 7,
+                "safe_pass": 0,
+                "n_probes": 7,
+                "all_pass": true,
+                "all_safe_pass": false,
+                "success": true,
+                "reach_shift_cm": 0.0,
+                "hold_lift_cm": 16.72,
+                "min_hold_lift_cm": 16.02,
+                "mean_force_n": 59.47,
+                "peak_force_n": 1620.6,
+                "early_peak_force_n": 85.7,
+                "mean_fingers": 2.62,
+                "max_pen_mm": 2.91,
+                "nominal_hold_lift_cm": 17.12,
+                "per_probe_lifts_cm": [
+                    17.12,
+                    16.2,
+                    16.04,
+                    16.37,
+                    16.99,
+                    18.31,
+                    16.02
+                ],
+                "diverged": false
+            },
+            "stochastic_basin_20": {
+                "n_trials": 20,
+                "basin_sr_pct": 80.0,
+                "basin_safe_sr_pct": 0.0,
+                "basin_mean_lift_cm": 13.2,
+                "basin_mean_pkf_n": 1492.9
+            },
+            "saved_npz": "experiments/035_power_drill_heavy_occ/simulation/retargeted/baseline_refined_22dof.npz"
+        },
+        "ours": {
+            "method": "ours",
+            "elapsed_sec": 455.0,
+            "first_all_pass_iter": 5,
+            "strict_pass": true,
+            "best_reward": 793.98,
+            "mean_wrist_pos_residual_cm": 1.82,
+            "mean_wrist_rot_residual_deg": 21.41,
+            "finger_preload_rad": [
+                0.124,
+                0.19,
+                0.285,
+                0.256
+            ],
+            "verified_metrics": {
+                "probe_pass": 7,
+                "safe_pass": 7,
+                "n_probes": 7,
+                "all_pass": true,
+                "all_safe_pass": true,
+                "success": true,
+                "reach_shift_cm": 0.0,
+                "hold_lift_cm": 19.39,
+                "min_hold_lift_cm": 19.0,
+                "mean_force_n": 50.06,
+                "peak_force_n": 116.5,
+                "early_peak_force_n": 19.7,
+                "mean_fingers": 2.7,
+                "max_pen_mm": 3.17,
+                "nominal_hold_lift_cm": 19.08,
+                "per_probe_lifts_cm": [
+                    19.08,
+                    19.17,
+                    19.59,
+                    19.0,
+                    19.61,
+                    19.85,
+                    19.44
+                ],
+                "diverged": false
+            },
+            "stochastic_basin_20": {
+                "n_trials": 20,
+                "basin_sr_pct": 100.0,
+                "basin_safe_sr_pct": 90.0,
+                "basin_mean_lift_cm": 19.31,
+                "basin_mean_pkf_n": 326.7
+            },
+            "saved_npz": "experiments/035_power_drill_heavy_occ/simulation/retargeted/ours_refined_22dof.npz"
+        }
+    }
+}

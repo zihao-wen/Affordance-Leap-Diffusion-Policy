@@ -1,0 +1,130 @@
+{
+    "config": {
+        "sim_dir": "experiments/035_power_drill_heavy_occ/simulation",
+        "obs_horizon": 2,
+        "pred_horizon": 16,
+        "action_horizon": 8,
+        "train_diff_steps": 100,
+        "epochs": 4500,
+        "batch_size": 256,
+        "lr": 0.0001,
+        "n_eval_id": 30,
+        "n_eval_ood": 20,
+        "cam_azimuth": -35.0,
+        "cam_elevation": -32.0,
+        "cam_distance": 0.62,
+        "video_fps": 30,
+        "eval_only": false,
+        "seed": 2026
+    },
+    "down_dims": [
+        256,
+        512,
+        1024
+    ],
+    "rot6d_layout": "col_stack",
+    "methods": {
+        "gt": {
+            "n_demos": 200,
+            "train_sec": 10901.2,
+            "final_mse_loss": 7.2e-05,
+            "n_params": 63604505,
+            "in_distribution": {
+                "n_episodes": 30,
+                "n_success": 23,
+                "success_rate_pct": 76.7,
+                "safe_success_rate_pct": 23.3,
+                "grasp_rate_pct": 76.7,
+                "reach_clean_pct": 100.0,
+                "mean_all_lift_cm": 17.14,
+                "mean_ok_lift_cm": 18.7,
+                "mean_peak_force_n": 282.1,
+                "max_peak_force_n": 1048.9,
+                "mean_fingers": 2.72,
+                "max_pen_mm": 2.72
+            },
+            "out_of_distribution": {
+                "n_episodes": 20,
+                "n_success": 18,
+                "success_rate_pct": 90.0,
+                "safe_success_rate_pct": 50.0,
+                "grasp_rate_pct": 90.0,
+                "reach_clean_pct": 100.0,
+                "mean_all_lift_cm": 18.19,
+                "mean_ok_lift_cm": 18.67,
+                "mean_peak_force_n": 217.3,
+                "max_peak_force_n": 388.0,
+                "mean_fingers": 2.86,
+                "max_pen_mm": 4.05
+            }
+        },
+        "baseline": {
+            "n_demos": 200,
+            "train_sec": 10973.9,
+            "final_mse_loss": 7.4e-05,
+            "n_params": 63604505,
+            "in_distribution": {
+                "n_episodes": 30,
+                "n_success": 26,
+                "success_rate_pct": 86.7,
+                "safe_success_rate_pct": 0.0,
+                "grasp_rate_pct": 86.7,
+                "reach_clean_pct": 100.0,
+                "mean_all_lift_cm": 16.0,
+                "mean_ok_lift_cm": 17.12,
+                "mean_peak_force_n": 1487.6,
+                "max_peak_force_n": 1869.6,
+                "mean_fingers": 2.38,
+                "max_pen_mm": 2.98
+            },
+            "out_of_distribution": {
+                "n_episodes": 20,
+                "n_success": 19,
+                "success_rate_pct": 95.0,
+                "safe_success_rate_pct": 0.0,
+                "grasp_rate_pct": 95.0,
+                "reach_clean_pct": 100.0,
+                "mean_all_lift_cm": 16.5,
+                "mean_ok_lift_cm": 16.55,
+                "mean_peak_force_n": 1549.6,
+                "max_peak_force_n": 2686.5,
+                "mean_fingers": 2.55,
+                "max_pen_mm": 3.88
+            }
+        },
+        "ours": {
+            "n_demos": 200,
+            "train_sec": 11037.1,
+            "final_mse_loss": 7.5e-05,
+            "n_params": 63604505,
+            "in_distribution": {
+                "n_episodes": 30,
+                "n_success": 30,
+                "success_rate_pct": 100.0,
+                "safe_success_rate_pct": 86.7,
+                "grasp_rate_pct": 100.0,
+                "reach_clean_pct": 100.0,
+                "mean_all_lift_cm": 20.17,
+                "mean_ok_lift_cm": 20.17,
+                "mean_peak_force_n": 189.0,
+                "max_peak_force_n": 2168.4,
+                "mean_fingers": 2.7,
+                "max_pen_mm": 3.65
+            },
+            "out_of_distribution": {
+                "n_episodes": 20,
+                "n_success": 19,
+                "success_rate_pct": 95.0,
+                "safe_success_rate_pct": 95.0,
+                "grasp_rate_pct": 95.0,
+                "reach_clean_pct": 100.0,
+                "mean_all_lift_cm": 19.7,
+                "mean_ok_lift_cm": 20.21,
+                "mean_peak_force_n": 100.1,
+                "max_peak_force_n": 170.0,
+                "mean_fingers": 2.6,
+                "max_pen_mm": 3.44
+            }
+        }
+    }
+}

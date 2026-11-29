@@ -245,7 +245,7 @@ def render_occlusion_overlay(
 
 def main():
     parser = argparse.ArgumentParser(description="Dual-Criterion Occlusion Detection (Ray Casting + SAM2 Video)")
-    parser.add_argument("--data_dir", default="./data/dexycb_025_mug")
+    parser.add_argument("--data_dir", default="./data/dexycb_035_power_drill")
     parser.add_argument("--results_dir", default="results")
     parser.add_argument("--vis_dir", default="visualizations")
     parser.add_argument("--single_frame_sam2", action="store_true", help="Disable video tracking and use single-frame SAM2")
