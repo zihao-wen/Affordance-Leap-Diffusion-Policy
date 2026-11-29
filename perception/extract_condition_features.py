@@ -218,6 +218,14 @@ def extract_image_tokens(
 
 
 def main():
+    import argparse, os
+    _p = argparse.ArgumentParser()
+    _p.add_argument("--data_dir", default="./data/dexycb_025_mug")
+    _p.add_argument("--results_dir", default="results")
+    _p.add_argument("--vis_dir", default="visualizations")
+    args = _p.parse_args()
+    os.makedirs(args.results_dir, exist_ok=True)
+    os.makedirs(args.vis_dir, exist_ok=True)
     print("=" * 70)
     print("[Module 4] Multimodal Condition Feature Extraction (DistilBERT + HaMeR ViT)")
     print("=" * 70)
@@ -226,8 +234,8 @@ def main():
     print(f"[INFO] Hardware platform: {device}")
 
     # 1. Load Upstream Data Contracts
-    desc_path = "results/affordance_descriptions.json"
-    hand_path = "results/detected_hand_bboxes.json"
+    desc_path = os.path.join(args.results_dir, "affordance_descriptions.json")
+    hand_path = os.path.join(args.results_dir, "detected_hand_bboxes.json")
     assert os.path.exists(desc_path), f"Missing affordance descriptions: {desc_path}"
     assert os.path.exists(hand_path), f"Missing hand bounding boxes: {hand_path}"
 
@@ -255,7 +263,7 @@ def main():
         hand_bboxes = hand_data
         is_right_flags = [expected_is_right] * len(hand_bboxes)
 
-    frame_paths = sorted(glob.glob("./data/dexycb_025_mug/frame_*.jpg"))
+    frame_paths = sorted(glob.glob(os.path.join(args.data_dir, "frame_*.jpg")))
     num_frames = len(frame_paths)
     assert num_frames == len(descriptions), f"Frame/description mismatch: {num_frames} vs {len(descriptions)}"
     assert num_frames == len(hand_bboxes), f"Frame/bbox mismatch: {num_frames} vs {len(hand_bboxes)}"
@@ -284,8 +292,8 @@ def main():
     image_tokens = extract_image_tokens(frame_paths, hand_bboxes, is_right_flags, device=device)
 
     # 4. Save Unified Multimodal Condition Cache
-    os.makedirs("results", exist_ok=True)
-    out_path = "results/condition_features.npz"
+    os.makedirs(args.results_dir, exist_ok=True)
+    out_path = os.path.join(args.results_dir, "condition_features.npz")
     np.savez_compressed(
         out_path,
         text_tokens=text_tokens,

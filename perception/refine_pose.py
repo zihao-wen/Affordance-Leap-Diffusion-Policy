@@ -3,6 +3,7 @@ import glob
 import json
 import os
 import sys
+from typing import Union
 from unittest.mock import MagicMock
 
 # Headless rendering protection
@@ -219,21 +220,21 @@ def optimize_single_frame(
     aff_model,
     schedule,
     mano_layer,
-    x0_init: torch.Tensor,          # (1, 45) raw MANO axis-angle
-    hand_mean: torch.Tensor,        # (1, 45) MANO natural rest-hand mean
-    pose_sigma: float,              # isotropic Z-score scale (~0.13)
-    global_orient: torch.Tensor,    # (1, 1, 3, 3)
-    betas: torch.Tensor,            # (1, 10)
-    cam_t: torch.Tensor,            # (1, 3)
+    x0_init: torch.Tensor,                        # (1, 45) raw MANO axis-angle
+    hand_mean: torch.Tensor,                      # (1, 45) MANO or calibrated 45D mean
+    pose_sigma: Union[float, torch.Tensor],       # isotropic float or (1, 45) anisotropic std
+    global_orient: torch.Tensor,                  # (1, 1, 3, 3)
+    betas: torch.Tensor,                          # (1, 10)
+    cam_t: torch.Tensor,                          # (1, 3)
     is_right: int,
     scaled_focal: float,
     img_w: float,
     img_h: float,
-    target_j2d: torch.Tensor,       # (1, 21, 2)
-    vis_mask: torch.Tensor,         # (1, 21) 1=visible, 0=occluded
-    txt_tok: torch.Tensor,          # (1, 64, 768)
-    txt_mask: torch.Tensor,         # (1, 64)
-    img_tok: torch.Tensor,          # (1, 192, 1280)
+    target_j2d: torch.Tensor,                     # (1, 21, 2)
+    vis_mask: torch.Tensor,                       # (1, 21) 1=visible, 0=occluded
+    txt_tok: torch.Tensor,                        # (1, 64, 768)
+    txt_mask: torch.Tensor,                       # (1, 64)
+    img_tok: torch.Tensor,                        # (1, 192, 1280)
     occ_thresh: int,
     n_min: int,
     n_max: int,
@@ -244,13 +245,15 @@ def optimize_single_frame(
     post_reg: float,
     use_img_pe: bool,
     generator: torch.Generator,
+    num_samples: int = 1,
 ):
     """
-    Occlusion-aware two-stage MAP pose optimization in normalized MANO offset space:
+    Occlusion-aware MAP pose optimization in normalized MANO offset space:
       z = (x - hand_mean) / pose_sigma
     1. Occlusion gating: preserve clean unoccluded frames (num_occ < occ_thresh) untouched.
     2. Denoise in Z-space using frozen AffHandGen (Post-Attn + Pre-FF) conditioned on text + image.
-    3. Project visible joints back onto 2D observations while softly anchoring occluded joints to the prior.
+    3. Optionally aggregate K independent reverse trajectories via Bayesian posterior mean (MBR).
+    4. Optional Stage 2 visible 2D keypoint fitting with prior regularization.
     """
     num_occ = int((vis_mask[0] < 0.5).sum().item())
     has_vis = bool(vis_mask.sum().item() > 0.5)
@@ -274,46 +277,50 @@ def optimize_single_frame(
 
     # Stage 1: Diffusion prior denoising in normalized MANO offset space
     z0_init = (x0_init - hand_mean) / pose_sigma
-    eps = torch.randn(z0_init.shape, generator=generator, device=z0_init.device, dtype=z0_init.dtype)
     t_n = torch.tensor([n_start], dtype=torch.long, device=z0_init.device)
-    z_t = schedule.q_sample(z0_init, t_n, noise=eps)
-
     steps = list(range(n_start, 0, -step_m)) or [n_start]
-    z0_hat = z0_init.clone()
     guid_deltas = []
+    x0_samples = []
 
-    for i, t_cur in enumerate(steps):
-        t_prev = steps[i + 1] if (i + 1) < len(steps) else -1
-        t_tensor = torch.tensor([t_cur], dtype=torch.long, device=z0_init.device)
+    for _ in range(max(1, int(num_samples))):
+        eps = torch.randn(z0_init.shape, generator=generator, device=z0_init.device, dtype=z0_init.dtype)
+        z_t = schedule.q_sample(z0_init, t_n, noise=eps)
+        z0_hat = z0_init.clone()
 
-        with torch.no_grad():
-            z0_hat = aff_model(
-                z_t,
-                t_tensor,
-                text_tokens=txt_tok,
-                text_attention_mask=txt_mask,
-                image_tokens=img_tok,
-                use_img_pe=use_img_pe,
-            )
+        for i, t_cur in enumerate(steps):
+            t_prev = steps[i + 1] if (i + 1) < len(steps) else -1
+            t_tensor = torch.tensor([t_cur], dtype=torch.long, device=z0_init.device)
 
-        # Optional in-loop 2D guidance (default lambda_2d=0.0 for clean two-stage MAP)
-        if lambda_2d > 0.0 and has_vis:
-            x0_opt = (z0_hat * pose_sigma + hand_mean).detach().clone().requires_grad_(True)
-            _, _, j2d_hat = forward_mano_and_project(
-                mano_layer, x0_opt, global_orient, betas, cam_t, is_right, scaled_focal, img_w, img_h
-            )
-            sq_err_px = ((j2d_hat - target_j2d) ** 2).sum(dim=-1)
-            loss_2d = (vis_mask * sq_err_px).sum() / vis_mask.sum().clamp(min=1.0)
-            grad = torch.autograd.grad(loss_2d, x0_opt)[0]
-            delta = (lambda_2d * grad).clamp(-0.08, 0.08)
-            guid_deltas.append(float(delta.abs().mean().item()))
-            x0_upd = (x0_opt - delta).detach()
-            z0_hat = (x0_upd - hand_mean) / pose_sigma
+            with torch.no_grad():
+                z0_hat = aff_model(
+                    z_t,
+                    t_tensor,
+                    text_tokens=txt_tok,
+                    text_attention_mask=txt_mask,
+                    image_tokens=img_tok,
+                    use_img_pe=use_img_pe,
+                )
 
-        z_t = schedule.ddim_step(z_t, z0_hat, t=t_cur, t_prev=t_prev).detach()
+            # Optional in-loop 2D guidance
+            if lambda_2d > 0.0 and has_vis:
+                x0_opt = (z0_hat * pose_sigma + hand_mean).detach().clone().requires_grad_(True)
+                _, _, j2d_hat = forward_mano_and_project(
+                    mano_layer, x0_opt, global_orient, betas, cam_t, is_right, scaled_focal, img_w, img_h
+                )
+                sq_err_px = ((j2d_hat - target_j2d) ** 2).sum(dim=-1)
+                loss_2d = (vis_mask * sq_err_px).sum() / vis_mask.sum().clamp(min=1.0)
+                grad = torch.autograd.grad(loss_2d, x0_opt)[0]
+                delta = (lambda_2d * grad).clamp(-0.08, 0.08)
+                guid_deltas.append(float(delta.abs().mean().item()))
+                x0_upd = (x0_opt - delta).detach()
+                z0_hat = (x0_upd - hand_mean) / pose_sigma
 
-    # Map denoised prior back to raw MANO axis-angle space
-    x0_final = (z0_hat * pose_sigma + hand_mean).detach().clone()
+            z_t = schedule.ddim_step(z_t, z0_hat, t=t_cur, t_prev=t_prev).detach()
+
+        x0_samples.append((z0_hat * pose_sigma + hand_mean).detach().clone())
+
+    # Multi-sample Bayesian posterior mean (Minimum Bayes Risk under L2 loss)
+    x0_final = torch.stack(x0_samples, dim=0).mean(dim=0)
 
     # Stage 2: MAP post-optimization fitting visible 2D keypoints with L2 prior regularization
     if post_steps > 0 and has_vis:
@@ -356,7 +363,12 @@ def main():
         help="Denoising schedule mode: standard (low-noise MAP) or heavy_occ (deeper prior recovery)",
     )
     parser.add_argument("--occ_thresh", type=int, default=1, help="Minimum occluded joints to trigger diffusion")
-    parser.add_argument("--pose_sigma", type=float, default=0.13, help="MANO offset Z-score scaling sigma")
+    parser.add_argument("--pose_sigma", type=float, default=0.13, help="Isotropic MANO offset Z-score scaling sigma")
+    parser.add_argument("--stats_path", type=str, default="", help="Optional 45D anisotropic MANO stats .npz")
+    parser.add_argument("--stats_key", type=str, default="std_grasp", choices=["std_all", "std_grasp"])
+    parser.add_argument("--use_stats_mean", action="store_true", help="Replace MANO hand_mean with 45D stats mean")
+    parser.add_argument("--sigma_min", type=float, default=0.05, help="Lower clamp for 45D anisotropic std (rad)")
+    parser.add_argument("--num_samples", type=int, default=1, help="Multi-sample Bayesian posterior mean K")
     parser.add_argument("--n_min", type=int, default=None, help="Minimum starting diffusion step")
     parser.add_argument("--n_max", type=int, default=None, help="Maximum starting diffusion step")
     parser.add_argument("--step_m", type=int, default=None, help="Reverse diffusion stride")
@@ -381,10 +393,11 @@ def main():
         lambda_2d = 0.0 if args.lambda_2d is None else args.lambda_2d
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    sigma_tag = f"45D:{args.stats_key}(min={args.sigma_min})" if args.stats_path else f"scalar:{args.pose_sigma}"
     print("=" * 78)
     print("[Module 5] Occlusion-Aware Affordance-Guided Pose Optimization (Baseline vs. Ours)")
     print(
-        f"  Mode={args.mode} | sigma={args.pose_sigma} | occ_thresh={args.occ_thresh} | "
+        f"  Mode={args.mode} | sigma={sigma_tag} | K={args.num_samples} | occ_thresh={args.occ_thresh} | "
         f"n=[{n_min}, {n_max}] | stride={step_m} | lambda_2d={lambda_2d} | post={args.post_steps}"
     )
     print("=" * 78)
@@ -421,7 +434,24 @@ def main():
     ctx = recover_baseline_mano_context(frame_paths, hand_bboxes, is_right_flags, device)
     x0_init_np = rotmat_to_axis_angle_np(ctx["hand_pose_rm"].detach().cpu().numpy())
     x0_init_all = torch.from_numpy(x0_init_np).to(device)
-    hand_mean = ctx["mano_layer"].hand_mean.detach().to(device).view(1, 45)
+    hand_mean = ctx["mano_layer"].hand_mean.detach().to(device=device, dtype=x0_init_all.dtype).view(1, 45)
+
+    # Optional 45D anisotropic normalization calibration (strictly zero-leakage)
+    pose_sigma: Union[float, torch.Tensor] = args.pose_sigma
+    if args.stats_path:
+        assert os.path.exists(args.stats_path), f"Missing 45D stats file: {args.stats_path}"
+        st = np.load(args.stats_path)
+        std_45 = np.clip(st[args.stats_key].astype(np.float32), args.sigma_min, None)
+        pose_sigma = torch.from_numpy(std_45).to(device=device, dtype=x0_init_all.dtype).view(1, 45)
+        if args.use_stats_mean:
+            mean_key = "mean_all" if args.stats_key == "std_all" else "mean_grasp"
+            hand_mean = torch.from_numpy(st[mean_key].astype(np.float32)).to(
+                device=device, dtype=x0_init_all.dtype
+            ).view(1, 45)
+        print(
+            f"[INFO] Loaded 45D stats ({args.stats_key}, use_mean={args.use_stats_mean}, "
+            f"sigma_min={args.sigma_min}): range=[{std_45.min():.4f}, {std_45.max():.4f}] rad"
+        )
 
     chk_j3d_list, chk_j2d_list = [], []
     with torch.no_grad():
@@ -474,7 +504,7 @@ def main():
             mano_layer=ctx["mano_layer"],
             x0_init=x0_init_all[t_idx : t_idx + 1],
             hand_mean=hand_mean,
-            pose_sigma=args.pose_sigma,
+            pose_sigma=pose_sigma,
             global_orient=ctx["global_orient"][t_idx : t_idx + 1],
             betas=ctx["betas"][t_idx : t_idx + 1],
             cam_t=ctx["cam_t"][t_idx : t_idx + 1],
@@ -497,6 +527,7 @@ def main():
             post_reg=args.post_reg,
             use_img_pe=args.use_img_pe,
             generator=gen,
+            num_samples=args.num_samples,
         )
 
         with torch.no_grad():
@@ -577,6 +608,11 @@ def main():
             "mode": args.mode,
             "ckpt": args.ckpt,
             "pose_sigma": args.pose_sigma,
+            "stats_path": args.stats_path,
+            "stats_key": args.stats_key,
+            "use_stats_mean": args.use_stats_mean,
+            "sigma_min": args.sigma_min,
+            "num_samples": args.num_samples,
             "occ_thresh": args.occ_thresh,
             "n_min": n_min,
             "n_max": n_max,

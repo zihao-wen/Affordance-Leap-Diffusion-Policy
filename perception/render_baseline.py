@@ -1,8 +1,10 @@
-import os
+import argparse
 import glob
+import os
 import cv2
-import torch
 import numpy as np
+import torch
+
 
 def subdivide_mesh_with_error(vertices: np.ndarray, faces: np.ndarray, vert_errors: np.ndarray):
     """
@@ -38,15 +40,12 @@ def subdivide_mesh_with_error(vertices: np.ndarray, faces: np.ndarray, vert_erro
     new_faces = np.vstack([f0, f1, f2, f3])
     return new_vertices, new_faces, new_errors
 
-def error_to_jet_color(errors: np.ndarray, max_err=10.0) -> np.ndarray:
-    """
-    Map Euclidean error (0 to 10mm) to high-sensitivity Jet colormap:
-    0mm: Deep Blue -> 2.5mm: Cyan -> 5mm: Green -> 7.5mm: Yellow -> 10mm: Red
-    """
+
+def error_to_jet_color(errors: np.ndarray, max_err: float = 10.0) -> np.ndarray:
+    """Map Euclidean error (0 to max_err mm) to high-sensitivity Jet colormap."""
     norm = np.clip(errors / max_err, 0.0, 1.0)
     colors = np.zeros((len(errors), 3), dtype=np.float32)
 
-    # 4 color regions
     r1 = norm < 0.25
     colors[r1, 0] = 0.0
     colors[r1, 1] = 4.0 * norm[r1]
@@ -69,6 +68,7 @@ def error_to_jet_color(errors: np.ndarray, max_err=10.0) -> np.ndarray:
 
     return colors * 255.0
 
+
 def render_shaded_error_mesh(
     canvas: np.ndarray,
     vertices_3d: np.ndarray,
@@ -76,11 +76,10 @@ def render_shaded_error_mesh(
     vert_errors: np.ndarray,
     focal: float,
     cx: float,
-    cy: float
+    cy: float,
+    max_err: float = 10.0,
 ) -> np.ndarray:
-    """
-    Rasterize hand mesh with per-vertex error colors (0-10mm) and Blinn-Phong lighting.
-    """
+    """Rasterize hand mesh with per-vertex error colors (0-max_err mm) and Blinn-Phong lighting."""
     h, w, _ = canvas.shape
     ss = 2
     ss_h, ss_w = h * ss, w * ss
@@ -113,11 +112,9 @@ def render_shaded_error_mesh(
     diff_fill = np.clip(np.sum(normals * fill_light[None, :], axis=-1), 0.0, 1.0)
     rim = (1.0 - np.clip(np.sum(normals * view_dirs, axis=-1), 0.0, 1.0)) ** 2.2
 
-    # Map face error to 0-10mm Jet colormap
     face_errs = (sub_errs[sub_faces[:, 0]] + sub_errs[sub_faces[:, 1]] + sub_errs[sub_faces[:, 2]]) / 3.0
-    face_base_rgb = error_to_jet_color(face_errs, max_err=10.0)
+    face_base_rgb = error_to_jet_color(face_errs, max_err=max_err)
 
-    # Lighting combination
     intensity = 0.35 + 0.55 * diff_key + 0.15 * diff_fill + 0.10 * rim
     face_rgb = face_base_rgb * intensity[:, None]
     face_bgr = np.clip(face_rgb[:, ::-1], 0, 255).astype(np.uint8)
@@ -133,21 +130,29 @@ def render_shaded_error_mesh(
 
     return cv2.resize(ss_canvas, (w, h), interpolation=cv2.INTER_AREA)
 
-def draw_scientific_colorbar(canvas: np.ndarray, x: int, y: int, bar_w: int, bar_h: int):
-    """
-    Draw publication-grade vertical Jet colorbar calibrated specifically to 0-10mm.
-    """
+
+def draw_scientific_colorbar(
+    canvas: np.ndarray,
+    x: int,
+    y: int,
+    bar_w: int,
+    bar_h: int,
+    max_err: float = 10.0,
+):
+    """Draw publication-grade vertical Jet colorbar calibrated to [0, max_err] mm."""
     for i in range(bar_h):
-        # Top is 10mm (val=1.0), Bottom is 0mm (val=0.0)
         norm_val = 1.0 - (i / float(bar_h))
-        color_rgb = error_to_jet_color(np.array([norm_val * 10.0]), max_err=10.0)[0]
+        color_rgb = error_to_jet_color(np.array([norm_val * max_err]), max_err=max_err)[0]
         color_bgr = (int(color_rgb[2]), int(color_rgb[1]), int(color_rgb[0]))
         cv2.line(canvas, (x, y + i), (x + bar_w, y + i), color_bgr, 1)
 
     cv2.rectangle(canvas, (x - 1, y - 1), (x + bar_w + 1, y + bar_h + 1), (220, 220, 220), 1)
 
-    # Calibrated ticks: 10 mm, 5 mm, 0 mm
-    ticks = [(0.0, "10 mm"), (0.5, "5 mm"), (1.0, "0 mm")]
+    ticks = [
+        (0.0, f"{max_err:.0f} mm"),
+        (0.5, f"{max_err / 2.0:.0f} mm"),
+        (1.0, "0 mm"),
+    ]
     for ratio, label in ticks:
         tick_y = int(y + ratio * bar_h)
         cv2.line(canvas, (x + bar_w + 1, tick_y), (x + bar_w + 8, tick_y), (220, 220, 220), 1)
@@ -156,7 +161,6 @@ def draw_scientific_colorbar(canvas: np.ndarray, x: int, y: int, bar_w: int, bar
             cv2.FONT_HERSHEY_SIMPLEX, 0.55, (230, 230, 230), 1, cv2.LINE_AA
         )
 
-    # Colorbar Header
     cv2.putText(
         canvas, "Vertex", (x - 8, y - 32),
         cv2.FONT_HERSHEY_SIMPLEX, 0.55, (240, 240, 240), 1, cv2.LINE_AA
@@ -165,6 +169,7 @@ def draw_scientific_colorbar(canvas: np.ndarray, x: int, y: int, bar_w: int, bar
         canvas, "Error", (x - 4, y - 12),
         cv2.FONT_HERSHEY_SIMPLEX, 0.55, (240, 240, 240), 1, cv2.LINE_AA
     )
+
 
 def draw_studio_background(w: int, h: int) -> np.ndarray:
     """Create sleek dark studio background with subtle spatial grid."""
@@ -181,43 +186,52 @@ def draw_studio_background(w: int, h: int) -> np.ndarray:
         cv2.line(bg, (0, gy), (w, gy), (32, 30, 28), 1)
     return bg
 
+
 def main():
+    parser = argparse.ArgumentParser(description="Render Baseline 3D Vertex Error Heatmap")
+    parser.add_argument("--data_dir", type=str, default="./data/dexycb_025_mug")
+    parser.add_argument("--results_dir", type=str, default="results")
+    parser.add_argument("--vis_dir", type=str, default="visualizations")
+    parser.add_argument("--max_err", type=float, default=10.0, help="Colorbar upper bound in mm")
+    args = parser.parse_args()
+
+    os.makedirs(args.results_dir, exist_ok=True)
+    os.makedirs(args.vis_dir, exist_ok=True)
+
     print("=" * 70)
-    print("[Render] 3D Vertex Error Heatmap (Calibrated: 0 - 10 mm Dynamic Range)")
+    print(f"[Render Baseline] 3D Vertex Error Heatmap (Calibrated: 0 - {args.max_err:.0f} mm)")
     print("=" * 70)
 
-    mano_path = "results/baseline_human_pose_mano.npy"
+    mano_path = os.path.join(args.results_dir, "baseline_human_pose_mano.npy")
     assert os.path.exists(mano_path), f"Missing MANO file: {mano_path}"
     mano_data = np.load(mano_path, allow_pickle=True).item()
 
-    verts_seq = mano_data["vertices"]        # (30, 778, 3) in camera space
+    verts_seq = mano_data["vertices"]        # (30, 778, 3)
     joints_seq = mano_data["joints3d"]       # (30, 21, 3)
     faces = mano_data["faces"]               # (1538, 3)
     scaled_focal = float(mano_data["scaled_focal"])
 
-    # Load Ground Truth
-    gt_path = "./data/dexycb_025_mug/eval_gt.pt"
+    gt_path = os.path.join(args.data_dir, "eval_gt.pt")
     gt_data = torch.load(gt_path, map_location="cpu")
     gt_joints_3d = gt_data["joint_3d"].numpy()
 
-    frame_paths = sorted(glob.glob("./data/dexycb_025_mug/frame_*.jpg"))
+    frame_paths = sorted(glob.glob(os.path.join(args.data_dir, "frame_*.jpg")))
     sample_img = cv2.imread(frame_paths[0])
     img_h, img_w = sample_img.shape[:2]
     cx, cy = img_w / 2.0, img_h / 2.0
 
-    output_video_path = "visualizations/baseline_hand_mesh_3d.mp4"
+    output_video_path = os.path.join(args.vis_dir, "baseline_hand_mesh_3d.mp4")
     fourcc = cv2.VideoWriter_fourcc(*"mp4v")
     video_writer = cv2.VideoWriter(output_video_path, fourcc, 30.0, (img_w, img_h))
 
     studio_bg_template = draw_studio_background(img_w, img_h)
 
-    print("[INFO] Computing per-vertex Procrustes errors (0-10mm dynamic range)...")
+    print(f"[INFO] Computing per-vertex Procrustes errors (0-{args.max_err:.0f}mm dynamic range)...")
     for idx in range(len(frame_paths)):
-        verts_frame = verts_seq[idx]    # (778, 3)
-        pred_joints = joints_seq[idx]   # (21, 3)
-        gt_joints = gt_joints_3d[idx]   # (21, 3)
+        verts_frame = verts_seq[idx]
+        pred_joints = joints_seq[idx]
+        gt_joints = gt_joints_3d[idx]
 
-        # 1. Procrustes Alignment (SVD)
         pred_c = pred_joints - pred_joints.mean(axis=0, keepdims=True)
         gt_c = gt_joints - gt_joints.mean(axis=0, keepdims=True)
         cov = np.dot(pred_c.T, gt_c)
@@ -229,27 +243,23 @@ def main():
         scale = np.sum(s) / np.sum(pred_c ** 2)
 
         aligned_pred_j = scale * np.dot(pred_c, R.T)
-        joint_errs = np.linalg.norm(aligned_pred_j - gt_c, axis=-1) * 1000.0  # mm
+        joint_errs = np.linalg.norm(aligned_pred_j - gt_c, axis=-1) * 1000.0
         instantaneous_mpjpe = np.mean(joint_errs)
 
-        # 2. Map joint errors to 778 vertices
         dist_matrix = np.linalg.norm(verts_frame[:, None, :] - pred_joints[None, :, :], axis=-1)
         weights = 1.0 / (dist_matrix ** 2 + 1e-6)
         weights /= np.sum(weights, axis=-1, keepdims=True)
-        vert_errors = np.sum(weights * joint_errs[None, :], axis=-1)  # (778,) mm
+        vert_errors = np.sum(weights * joint_errs[None, :], axis=-1)
 
-        # 3. Render 3D Heatmap Hand onto dark studio canvas
         canvas = studio_bg_template.copy()
         rendered_frame = render_shaded_error_mesh(
-            canvas, verts_frame, faces, vert_errors, scaled_focal, cx, cy
+            canvas, verts_frame, faces, vert_errors, scaled_focal, cx, cy, max_err=args.max_err
         )
 
-        # 4. Colorbar on the right (0 to 10mm calibrated)
         bar_w, bar_h = 24, 280
         bar_x, bar_y = img_w - 110, (img_h - bar_h) // 2
-        draw_scientific_colorbar(rendered_frame, bar_x, bar_y, bar_w, bar_h)
+        draw_scientific_colorbar(rendered_frame, bar_x, bar_y, bar_w, bar_h, max_err=args.max_err)
 
-        # 5. Instantaneous PA-MPJPE readout at bottom-left
         cv2.putText(
             rendered_frame, f"Error: {instantaneous_mpjpe:.2f} mm",
             (50, img_h - 50), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (220, 220, 220), 2, cv2.LINE_AA
@@ -260,8 +270,9 @@ def main():
             print(f"  --> Rendered Frame [{idx+1:02d}/30] | PA-MPJPE: {instantaneous_mpjpe:.2f} mm")
 
     video_writer.release()
-    print("\n[SUCCESS] 0-10mm Heatmap video generated successfully:")
+    print(f"\n[SUCCESS] 0-{args.max_err:.0f}mm Heatmap video generated successfully:")
     print(f"  --> Path: {output_video_path}")
+
 
 if __name__ == "__main__":
     main()

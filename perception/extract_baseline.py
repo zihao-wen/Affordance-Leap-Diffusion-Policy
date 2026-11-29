@@ -84,6 +84,14 @@ def compute_pa_mpjpe(predicted_joints: np.ndarray, ground_truth_joints: np.ndarr
     return instantaneous_errors
 
 def main():
+    import argparse, os
+    _p = argparse.ArgumentParser()
+    _p.add_argument("--data_dir", default="./data/dexycb_025_mug")
+    _p.add_argument("--results_dir", default="results")
+    _p.add_argument("--vis_dir", default="visualizations")
+    args = _p.parse_args()
+    os.makedirs(args.results_dir, exist_ok=True)
+    os.makedirs(args.vis_dir, exist_ok=True)
     print("=" * 70)
     print("[Module 1] WiLoR Baseline 3D Hand Mesh & Trajectory Pipeline")
     print("=" * 70)
@@ -114,7 +122,7 @@ def main():
     mano_faces_left = mano_faces_right[:, [0, 2, 1]]
 
     # 2. Retrieve Staged 30-Frame Input Sequence
-    data_dir = "./data/dexycb_025_mug"
+    data_dir = args.data_dir
     frame_paths = sorted(glob.glob(os.path.join(data_dir, "frame_*.jpg")))
     assert len(frame_paths) == 30, f"Expected 30 sequence frames, found: {len(frame_paths)}"
     print(f"[INFO] Successfully loaded {len(frame_paths)} input frames from {data_dir}")
@@ -203,9 +211,9 @@ def main():
     baseline_poses = np.array(pred_poses_list, dtype=np.float32)           # (30, 45)
     baseline_cam_t = np.array(pred_cam_t_list, dtype=np.float32)           # (30, 3)
 
-    os.makedirs("results", exist_ok=True)
-    np.save("results/baseline_joints_3d.npy", baseline_joints)
-    np.save("results/baseline_human_pose_mano.npy", {
+    os.makedirs(args.results_dir, exist_ok=True)
+    np.save(os.path.join(args.results_dir, "baseline_joints_3d.npy"), baseline_joints)
+    np.save(os.path.join(args.results_dir, "baseline_human_pose_mano.npy"), {
         "pose": baseline_poses,
         "joints3d": baseline_joints,
         "vertices": baseline_verts,
@@ -223,7 +231,7 @@ def main():
         "per_frame_is_right": hand_is_right_list
     }
 
-    with open("results/detected_hand_bboxes.json", "w") as f:
+    with open(os.path.join(args.results_dir, "detected_hand_bboxes.json"), "w") as f:
         json.dump(hand_metadata, f, indent=2)
 
     print("[SUCCESS] Baseline outputs serialized to results/:")
@@ -244,7 +252,7 @@ def main():
         "instantaneous_errors_mm": [round(float(err), 2) for err in instantaneous_errors]
     }
 
-    with open("results/baseline_metrics.json", "w") as f:
+    with open(os.path.join(args.results_dir, "baseline_metrics.json"), "w") as f:
         json.dump(metrics, f, indent=4)
 
     # 6. Restored Full Summary Dashboard

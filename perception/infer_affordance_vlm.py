@@ -215,6 +215,14 @@ def load_local_qwen(model_id: str):
 
 
 def main():
+    import argparse, os
+    _p = argparse.ArgumentParser()
+    _p.add_argument("--data_dir", default="./data/dexycb_025_mug")
+    _p.add_argument("--results_dir", default="results")
+    _p.add_argument("--vis_dir", default="visualizations")
+    args = _p.parse_args()
+    os.makedirs(args.results_dir, exist_ok=True)
+    os.makedirs(args.vis_dir, exist_ok=True)
     print("=" * 70)
     print("[Module 2] End-to-End Affordance Description Pipeline")
     print("  Step 1: VLM 6-Field Extraction | Step 2: Feix Grasp | Step 3: Summary D")
@@ -224,8 +232,8 @@ def main():
     print(f"[INFO] Hardware platform: {device}")
 
     # 1. Load Symmetrical Perception Data & Ingest Handedness Automatically
-    hand_path = "results/detected_hand_bboxes.json"
-    obj_path = "results/detected_object_bboxes.json"
+    hand_path = os.path.join(args.results_dir, "detected_hand_bboxes.json")
+    obj_path = os.path.join(args.results_dir, "detected_object_bboxes.json")
     assert os.path.exists(hand_path), f"Missing hand bboxes at {hand_path}"
     assert os.path.exists(obj_path), f"Missing object bboxes at {obj_path}"
 
@@ -245,7 +253,7 @@ def main():
 
     print(f"[INFO] Auto-Ingested Handedness Contract: {handedness_str.upper()} HAND (is_right={seq_is_right})")
 
-    frame_paths = sorted(glob.glob("./data/dexycb_025_mug/frame_*.jpg"))
+    frame_paths = sorted(glob.glob(os.path.join(args.data_dir, "frame_*.jpg")))
     num_frames = len(frame_paths)
     assert num_frames == 30, f"Expected 30 frames, found {num_frames}"
 
@@ -352,9 +360,9 @@ def main():
         print(f"  => Summary D: {description_d}")
 
     # 4. Export Both Intermediate 7-Field JSON & Final 30-Frame Descriptions JSON
-    os.makedirs("results", exist_ok=True)
+    os.makedirs(args.results_dir, exist_ok=True)
 
-    out_parsed = "results/affordance_parsed_captions.json"
+    out_parsed = os.path.join(args.results_dir, "affordance_parsed_captions.json")
     with open(out_parsed, "w") as f:
         json.dump({
             "handedness": handedness_str,
@@ -374,7 +382,7 @@ def main():
             "affordance_description": kf_entry["affordance_description"]
         })
 
-    out_desc = "results/affordance_descriptions.json"
+    out_desc = os.path.join(args.results_dir, "affordance_descriptions.json")
     with open(out_desc, "w") as f:
         json.dump({
             "handedness": handedness_str,
