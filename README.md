@@ -243,3 +243,4 @@ This project builds upon and integrates the following research works and open-so
 - **Qwen2.5-VL:** S. Bai, K. Chen, X. Liu, J. Wang, W. Ge, S. Song, K. Dang, P. Wang, S. Wang, J. Tang, et al., *"Qwen2.5-VL Technical Report"*, `arXiv:2502.13923`, 2025.
 - **YOLO-World:** T. Cheng, L. Song, Y. Ge, W. Liu, X. Wang, and Y. Shan, *"YOLO-World: Real-Time Open-Vocabulary Object Detection"*, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024.
 - **DistilBERT:** V. Sanh, L. Debut, J. Chaumond, and T. Wolf, *"DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter"*, `arXiv:1910.01108`, 2019.
+- **Official AffHandGen checkpoints:** [narusuzuki/AffHandGen](https://huggingface.co/narusuzuki/AffHandGen) on Hugging Face (`hog/ckpt_best.pth` and `hog/train.yml`).
